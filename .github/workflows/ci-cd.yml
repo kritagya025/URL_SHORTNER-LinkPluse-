@@ -54,7 +54,7 @@ jobs:
           DB_PASSWORD: ci_test_password
 
   # ============================================================================
-  # JOB 2: Continuous Integration — Frontend Assets & Nginx Config Validation
+  # JOB 2: Continuous Integration — Frontend Build, Tests & Nginx Validation
   # ============================================================================
   validate-frontend:
     name: Validate Frontend & Nginx Setup
@@ -64,13 +64,25 @@ jobs:
       - name: Checkout Source Code
         uses: actions/checkout@v4
 
-      - name: Check Static Web Files
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install, Test & Build Frontend
+        working-directory: frontend
         run: |
-          test -f frontend/index.html || (echo "Error: frontend/index.html missing" && exit 1)
-          test -f frontend/css/style.css || (echo "Error: frontend/css/style.css missing" && exit 1)
-          test -f frontend/js/app.js || (echo "Error: frontend/js/app.js missing" && exit 1)
+          npm ci
+          npm test
+          npm run build
+
+      - name: Check Static Web & Nginx Config Files
+        run: |
+          test -f frontend/dist/index.html || (echo "Error: frontend/dist/index.html missing" && exit 1)
           test -f frontend/nginx.conf || (echo "Error: frontend/nginx.conf missing" && exit 1)
-          echo "All frontend static files and Nginx configs verified successfully."
+          echo "All frontend build artifacts and Nginx configs verified successfully."
 
       - name: Validate Frontend Nginx Docker Build
         run: docker build -t test-frontend ./frontend

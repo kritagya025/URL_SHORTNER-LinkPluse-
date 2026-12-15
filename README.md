@@ -73,7 +73,7 @@ LinkPulse is a production-ready, interview-grade **Full-Stack URL Shortener & Re
 
 | Layer | Technology | Description |
 | :--- | :--- | :--- |
-| **Frontend UI** | HTML5, Vanilla CSS3, JavaScript (ES6+) | Token-based dual-theme dashboard with real-time auto-polling, sorting & search filtering |
+| **Frontend UI** | React 19, TypeScript, Vite 6, Tailwind CSS v4 | Dual-theme analytics console with KPI bento grid, traffic distribution chart, QR studio, and real-time 3s polling |
 | **Web Server** | Nginx 1.25 Alpine | Serves static frontend assets and reverse-proxies `/api/` traffic and short-code redirects |
 | **Backend Framework**| Java 17 / Spring Boot 3.2.5 | REST Controllers, Service Layer, Exception Handling, Data JPA |
 | **Database** | PostgreSQL 16 | Relational persistence with indexed short-code lookups |
@@ -403,7 +403,7 @@ Import `URL_Shortener.postman_collection.json` into Postman to test pre-configur
 │   ├── application.properties
 │   └── static/           # Dashboard served by the backend (mirrors frontend/)
 ├── src/test/java/        # 111 JUnit 5 + MockMvc tests
-├── frontend/             # Nginx-served dashboard (index.html, css/, js/)
+├── frontend/             # React + TypeScript + Vite + Tailwind CSS v4 dashboard (multi-stage Nginx build)
 ├── docs/                 # System architecture, API reference, and deployment guide
 ├── .github/workflows/    # CI/CD pipeline
 ├── .env.example          # Environment variable template for local and Docker runs
@@ -412,7 +412,7 @@ Import `URL_Shortener.postman_collection.json` into Postman to test pre-configur
 └── render.yaml           # Render Blueprint
 ```
 
-The dashboard exists in two places: `frontend/` is what Nginx serves in Docker, and `src/main/resources/static/` is the copy the backend serves when run standalone. Keep both in sync when changing the UI.
+The dashboard exists in two places: `frontend/` holds the React/TypeScript source (built into static assets by Vite for Nginx in Docker), and `src/main/resources/static/` holds the compiled bundle served by the backend when run standalone. After building `frontend/` (`npm run build`), copy `frontend/dist/*` into `src/main/resources/static/` to keep standalone runs in sync.
 
 ---
 

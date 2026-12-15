@@ -1,14 +1,24 @@
-# Use official lightweight Nginx Alpine image
+# ==============================================================================
+# STAGE 1: Build React + TypeScript + Tailwind production bundle
+# ==============================================================================
+FROM node:22-alpine AS builder
+
+WORKDIR /app
+
+COPY package.json package-lock.json* ./
+RUN npm ci
+
+COPY . .
+RUN npm run build
+
+# ==============================================================================
+# STAGE 2: Serve static bundle via lightweight Nginx Alpine
+# ==============================================================================
 FROM nginx:1.25-alpine
 
-# Copy static web files (HTML, CSS, JS) into Nginx document root
-COPY . /usr/share/nginx/html/
-
-# Copy custom Nginx server configuration
+COPY --from=builder /app/dist /usr/share/nginx/html/
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
-# Expose port 80 (standard HTTP)
 EXPOSE 80
 
-# Run Nginx in foreground mode
 CMD ["nginx", "-g", "daemon off;"]

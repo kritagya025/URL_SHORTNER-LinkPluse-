@@ -45,8 +45,8 @@ services:
     name: linkpulse-frontend
     runtime: static
     rootDir: frontend
-    buildCommand: ""
-    staticPublishPath: .
+    buildCommand: "npm ci && npm run build"
+    staticPublishPath: dist
 
 databases:
   # ============================================================================
