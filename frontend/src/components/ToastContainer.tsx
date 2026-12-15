@@ -1,5 +1,5 @@
-import { AlertCircle, Check, Info, X } from 'lucide-react';
 import type { ToastItem } from '../types/url';
+import { AlertIcon, CheckIcon, CloseIcon, InfoIcon } from './Icons';
 
 interface ToastContainerProps {
   toasts: ToastItem[];
@@ -19,7 +19,7 @@ export function ToastContainer({ toasts, onDismiss }: ToastContainerProps) {
           <div
             key={toast.id}
             role={isError ? 'alert' : 'status'}
-            className="animate-slide-up pointer-events-auto flex items-center gap-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2.5 text-xs font-medium text-[var(--text)] shadow-xl"
+            className="animate-slide-up pointer-events-auto flex items-center gap-2.5 rounded-md border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2.5 text-xs font-medium text-[var(--text)] shadow-[var(--overlay-shadow)]"
           >
             <span
               className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
@@ -31,11 +31,11 @@ export function ToastContainer({ toasts, onDismiss }: ToastContainerProps) {
               }`}
             >
               {isError ? (
-                <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                <AlertIcon className="h-3.5 w-3.5" />
               ) : isInfo ? (
-                <Info className="h-3.5 w-3.5" aria-hidden="true" />
+                <InfoIcon className="h-3.5 w-3.5" />
               ) : (
-                <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                <CheckIcon className="h-3.5 w-3.5" />
               )}
             </span>
             <span className="flex-1">{toast.message}</span>
@@ -45,7 +45,7 @@ export function ToastContainer({ toasts, onDismiss }: ToastContainerProps) {
               aria-label="Dismiss notification"
               className="rounded p-0.5 text-[var(--text-3)] hover:text-[var(--text)]"
             >
-              <X className="h-3.5 w-3.5" />
+              <CloseIcon className="h-3.5 w-3.5" />
             </button>
           </div>
         );

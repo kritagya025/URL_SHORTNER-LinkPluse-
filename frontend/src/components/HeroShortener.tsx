@@ -1,21 +1,3 @@
-import {
-  AlertCircle,
-  ArrowDown,
-  ArrowUpRight,
-  Check,
-  Clock,
-  Copy,
-  Download,
-  Globe,
-  Info,
-  Link2,
-  Loader2,
-  Pencil,
-  QrCode,
-  Send,
-  Sparkles,
-  X,
-} from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { FALLBACK_QR_SVG_DATA_URI, getQrCodeEndpoint } from '../lib/api';
 import {
@@ -26,6 +8,23 @@ import {
   validateCustomAlias,
 } from '../lib/format';
 import type { AnalyticsSummary, RateLimitInfo, UrlItem } from '../types/url';
+import {
+  AlertIcon,
+  CheckIcon,
+  ChevronDownIcon,
+  ClockIcon,
+  CloseIcon,
+  CopyIcon,
+  DownloadIcon,
+  ExternalIcon,
+  GlobeHostIcon,
+  InfoIcon,
+  LinkChainIcon,
+  QrMatrixIcon,
+  SamplePlayIcon,
+  SpinnerIcon,
+  TagSlashIcon,
+} from './Icons';
 
 type HeroTab = 'shorten' | 'qr';
 type ExpiryPreset = 'clear' | '1h' | '1d' | '7d' | '30d' | 'custom';
@@ -77,7 +76,6 @@ export function HeroShortener({
 }: HeroShortenerProps) {
   const [activeTab, setActiveTab] = useState<HeroTab>('shorten');
 
-  // Shorten tab state
   const [originalUrl, setOriginalUrl] = useState('');
   const [customAlias, setCustomAlias] = useState('');
   const [preset, setPreset] = useState<ExpiryPreset>('clear');
@@ -86,7 +84,6 @@ export function HeroShortener({
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
-  // QR tab state
   const [qrUrlInput, setQrUrlInput] = useState('');
   const [qrAliasInput, setQrAliasInput] = useState('');
   const [qrSize, setQrSize] = useState<number>(300);
@@ -210,35 +207,20 @@ export function HeroShortener({
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden text-white"
-      style={{
-        background:
-          'linear-gradient(135deg, var(--hero-from) 0%, var(--hero-via) 55%, var(--hero-to) 100%)',
-      }}
+      className="border-b border-[#143c57] text-[#f1f5f9]"
+      style={{ backgroundColor: 'var(--hero-bg)' }}
     >
-      {/* Subtle geometric backdrop highlights */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -right-20 h-96 w-96 rounded-full bg-cyan-400/10 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -left-20 h-80 w-80 rounded-full bg-emerald-400/10 blur-3xl"
-      />
-
-      <div className="relative mx-auto max-w-7xl px-4 pt-9 pb-8 sm:px-6 lg:pt-12 lg:pb-10">
-        {/* Split Hero Grid */}
+      <div className="mx-auto max-w-7xl px-4 pt-9 pb-8 sm:px-6 lg:pt-11 lg:pb-10">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* Left Column: Editorial Headline + Value Copy + CTAs + Live Pulse Pills */}
+          {/* Left Column */}
           <div className="space-y-5 lg:col-span-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-cyan-100">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              <span>Real-Time Base62 Shortener &amp; Analytics</span>
-            </div>
+            <p className="inline-block rounded-md border border-[var(--hero-tile-border)] bg-[var(--hero-tile)] px-2.5 py-1 font-mono text-[11px] font-medium text-[#b9d6e5]">
+              Base62 Shortener &amp; Click Telemetry
+            </p>
 
             <h1
               id="hero-heading"
-              className="font-display text-3xl leading-[1.12] font-bold tracking-tight text-white sm:text-4xl lg:text-[42px]"
+              className="text-3xl leading-[1.14] font-bold tracking-tight text-[#f8fafc] sm:text-4xl lg:text-[40px]"
             >
               URL Shortener,
               <br />
@@ -247,72 +229,69 @@ export function HeroShortener({
               &amp; Live Analytics
             </h1>
 
-            <p className="max-w-lg text-sm leading-relaxed text-slate-200 sm:text-[15px]">
-              Turn long URLs into crisp Base62 links or custom aliases, enforce automatic
-              expirations, generate print-ready QR codes, and watch click analytics update live.
+            <p className="max-w-lg text-sm leading-relaxed text-[#cbd5e1] sm:text-[15px]">
+              Turn long URLs into clean Base62 links or custom aliases, enforce automatic
+              expirations, generate print-ready QR codes, and monitor click activity in real time.
             </p>
 
-            {/* Paired Dual Buttons inspired by TinyURL hero */}
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
                 href="#analytics"
-                className="inline-flex h-11 items-center gap-2 rounded-lg bg-white px-5 text-sm font-semibold text-slate-900 shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-slate-100"
+                className="inline-flex h-10 items-center gap-2 rounded-md bg-[#eef2f6] px-4 text-sm font-semibold text-[#141b24] transition-colors hover:bg-[#dfe6ee]"
               >
                 <span>Explore Analytics</span>
-                <ArrowDown className="h-4 w-4" aria-hidden="true" />
+                <ChevronDownIcon className="h-4 w-4" />
               </a>
               <button
                 type="button"
                 onClick={onEnterDemo}
-                className="inline-flex h-11 items-center gap-2 rounded-lg border border-cyan-300/35 bg-[#0b6f88] px-5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#0e83a1]"
+                className="inline-flex h-10 items-center gap-2 rounded-md border border-[#1d5e7a] bg-[var(--tab-inactive)] px-4 text-sm font-semibold text-[#f1f5f9] transition-colors hover:bg-[var(--tab-inactive-hover)]"
               >
-                <Sparkles className="h-4 w-4" aria-hidden="true" />
+                <SamplePlayIcon className="h-4 w-4" />
                 <span>{isDemoMode ? 'Sample Data Active' : 'Try Demo Links'}</span>
               </button>
             </div>
 
-            {/* Live compact stat strip */}
             <div className="grid max-w-md grid-cols-3 gap-2.5 pt-2">
-              <div className="rounded-xl border border-white/15 bg-white/8 px-3 py-2.5 backdrop-blur-xs">
-                <div className="font-mono text-lg font-bold text-white tabular-nums">
+              <div className="rounded-md border border-[var(--hero-tile-border)] bg-[var(--hero-tile)] px-3 py-2.5">
+                <div className="font-mono text-lg font-bold text-[#f8fafc] tabular-nums">
                   {formatNumber(summary.totalUrls)}
                 </div>
-                <div className="text-[11px] text-cyan-100/80">Short Links</div>
+                <div className="text-[11px] text-[#9fb6c9]">Short Links</div>
               </div>
-              <div className="rounded-xl border border-white/15 bg-white/8 px-3 py-2.5 backdrop-blur-xs">
-                <div className="font-mono text-lg font-bold text-emerald-300 tabular-nums">
+              <div className="rounded-md border border-[var(--hero-tile-border)] bg-[var(--hero-tile)] px-3 py-2.5">
+                <div className="font-mono text-lg font-bold text-[#6ed4a2] tabular-nums">
                   {formatNumber(summary.totalClicks)}
                 </div>
-                <div className="text-[11px] text-cyan-100/80">Total Clicks</div>
+                <div className="text-[11px] text-[#9fb6c9]">Total Clicks</div>
               </div>
-              <div className="rounded-xl border border-white/15 bg-white/8 px-3 py-2.5 backdrop-blur-xs">
-                <div className="font-mono text-lg font-bold text-amber-300 tabular-nums">
+              <div className="rounded-md border border-[var(--hero-tile-border)] bg-[var(--hero-tile)] px-3 py-2.5">
+                <div className="font-mono text-lg font-bold text-[#e2b668] tabular-nums">
                   {summary.totalUrls > 0
                     ? `${Math.round((summary.activeUrls / summary.totalUrls) * 100)}%`
                     : '100%'}
                 </div>
-                <div className="text-[11px] text-cyan-100/80">Active Health</div>
+                <div className="text-[11px] text-[#9fb6c9]">Active Health</div>
               </div>
             </div>
           </div>
 
           {/* Right Column: Dual-Tab Action Card */}
           <div className="lg:col-span-6">
-            <div className="mx-auto w-full max-w-[540px] overflow-hidden rounded-2xl border border-white/15 bg-[var(--surface)] text-[var(--text)] shadow-[var(--hero-card-shadow)]">
-              {/* Dual-Tab Header */}
+            <div className="mx-auto w-full max-w-[540px] overflow-hidden rounded-lg border border-[#1a435f] bg-[var(--surface)] text-[var(--text)] shadow-[var(--overlay-shadow)]">
               <div className="grid grid-cols-2" role="tablist" aria-label="Link actions">
                 <button
                   type="button"
                   role="tab"
                   aria-selected={activeTab === 'shorten'}
                   onClick={() => setActiveTab('shorten')}
-                  className={`flex h-14 items-center justify-center gap-2 text-sm font-semibold transition-colors ${
+                  className={`flex h-13 items-center justify-center gap-2 text-sm font-semibold transition-colors ${
                     activeTab === 'shorten'
                       ? 'bg-[var(--surface)] text-[var(--text)]'
-                      : 'bg-[#095b77] text-white hover:bg-[#0b6f88]'
+                      : 'bg-[var(--tab-inactive)] text-[#f1f5f9] hover:bg-[var(--tab-inactive-hover)]'
                   }`}
                 >
-                  <Link2 className="h-4 w-4" aria-hidden="true" />
+                  <LinkChainIcon className="h-4 w-4" />
                   <span>Shorten a Link</span>
                 </button>
                 <button
@@ -323,18 +302,17 @@ export function HeroShortener({
                     setActiveTab('qr');
                     setQrImgFallback(isDemoMode);
                   }}
-                  className={`flex h-14 items-center justify-center gap-2 text-sm font-semibold transition-colors ${
+                  className={`flex h-13 items-center justify-center gap-2 text-sm font-semibold transition-colors ${
                     activeTab === 'qr'
                       ? 'bg-[var(--surface)] text-[var(--text)]'
-                      : 'bg-[#095b77] text-white hover:bg-[#0b6f88]'
+                      : 'bg-[var(--tab-inactive)] text-[#f1f5f9] hover:bg-[var(--tab-inactive-hover)]'
                   }`}
                 >
-                  <QrCode className="h-4 w-4" aria-hidden="true" />
+                  <QrMatrixIcon className="h-4 w-4" />
                   <span>Generate QR Code</span>
                 </button>
               </div>
 
-              {/* Tab 1: Shorten a Link */}
               {activeTab === 'shorten' && (
                 <form onSubmit={handleShortenSubmit} noValidate className="space-y-4 p-5 sm:p-6">
                   <div>
@@ -343,9 +321,9 @@ export function HeroShortener({
                         htmlFor="original-url"
                         className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text)]"
                       >
-                        <Send className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+                        <LinkChainIcon className="h-3.5 w-3.5 text-[var(--accent)]" />
                         <span>
-                          Destination URL <span className="text-rose-500">*</span>
+                          Destination URL <span className="text-[var(--danger)]">*</span>
                         </span>
                       </label>
                       {rateLimit && (
@@ -365,25 +343,24 @@ export function HeroShortener({
                       placeholder="Paste long URL here (e.g. https://example.com/path)"
                       autoComplete="off"
                       spellCheck={false}
-                      className="h-11 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 font-mono text-sm text-[var(--text)] placeholder:font-sans placeholder:text-[var(--text-3)] transition-colors focus:border-[var(--accent)] focus:outline-none"
+                      className="h-10 w-full rounded-md border border-[var(--border-strong)] bg-[var(--surface)] px-3 font-mono text-sm text-[var(--text)] placeholder:font-sans placeholder:text-[var(--text-3)] transition-colors focus:border-[var(--accent)] focus:outline-none"
                     />
                   </div>
 
-                  {/* Host + "/" + Alias side-by-side row */}
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto_1fr] sm:items-start">
                     <div>
                       <span className="mb-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text)]">
-                        <Globe className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+                        <GlobeHostIcon className="h-3.5 w-3.5 text-[var(--accent)]" />
                         <span>Domain</span>
                       </span>
-                      <div className="flex h-11 items-center rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] px-3 font-mono text-xs font-medium text-[var(--text-2)]">
+                      <div className="flex h-10 items-center rounded-md border border-[var(--border)] bg-[var(--surface-subtle)] px-3 font-mono text-xs font-medium text-[var(--text-2)]">
                         <span className="truncate">{hostLabel}</span>
                       </div>
                     </div>
 
                     <span
                       aria-hidden="true"
-                      className="hidden pt-8 font-mono text-lg font-bold text-[var(--text-3)] sm:block"
+                      className="hidden pt-7 font-mono text-base font-semibold text-[var(--text-3)] sm:block"
                     >
                       /
                     </span>
@@ -394,7 +371,7 @@ export function HeroShortener({
                           htmlFor="custom-alias"
                           className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text)]"
                         >
-                          <Pencil className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+                          <TagSlashIcon className="h-3.5 w-3.5 text-[var(--accent)]" />
                           <span>Alias (optional)</span>
                         </label>
                         <span className="font-mono text-[10px] text-[var(--text-3)]">
@@ -413,19 +390,18 @@ export function HeroShortener({
                         placeholder="Add alias here"
                         autoComplete="off"
                         spellCheck={false}
-                        className={`h-11 w-full rounded-lg border bg-[var(--surface)] px-3 font-mono text-xs text-[var(--text)] placeholder:font-sans placeholder:text-[var(--text-3)] focus:outline-none ${
+                        className={`h-10 w-full rounded-md border bg-[var(--surface)] px-3 font-mono text-xs text-[var(--text)] placeholder:font-sans placeholder:text-[var(--text-3)] focus:outline-none ${
                           aliasInvalid
                             ? 'border-[var(--danger)] focus:border-[var(--danger)]'
                             : 'border-[var(--border-strong)] focus:border-[var(--accent)]'
                         }`}
                       />
                       <p className="mt-1 text-[11px] text-[var(--text-3)]">
-                        3–10 alphanumeric chars
+                        3-10 alphanumeric chars
                       </p>
                     </div>
                   </div>
 
-                  {/* Expiration chips */}
                   <div className="space-y-2">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div
@@ -434,7 +410,7 @@ export function HeroShortener({
                         aria-label="Expiration preset"
                       >
                         <span className="mr-0.5 inline-flex items-center gap-1 text-xs font-semibold text-[var(--text-2)]">
-                          <Clock className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+                          <ClockIcon className="h-3.5 w-3.5 text-[var(--accent)]" />
                           <span>Expiry:</span>
                         </span>
                         {PRESETS.map((p) => (
@@ -476,8 +452,11 @@ export function HeroShortener({
                     </div>
 
                     {showCustomDate && (
-                      <div className="flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] p-2">
-                        <label htmlFor="expires-at" className="text-[11px] font-medium text-[var(--text-2)]">
+                      <div className="flex items-center gap-2 rounded-md border border-[var(--border)] bg-[var(--surface-subtle)] p-2">
+                        <label
+                          htmlFor="expires-at"
+                          className="text-[11px] font-medium text-[var(--text-2)]"
+                        >
                           Until:
                         </label>
                         <input
@@ -488,7 +467,7 @@ export function HeroShortener({
                             setExpiresAtInput(e.target.value);
                             setPreset(e.target.value ? 'custom' : 'clear');
                           }}
-                          className="h-8 flex-1 rounded border border-[var(--border-strong)] bg-[var(--surface)] px-2 font-mono text-xs text-[var(--text)] focus:border-[var(--accent)] focus:outline-none"
+                          className="h-8 flex-1 rounded-md border border-[var(--border-strong)] bg-[var(--surface)] px-2 font-mono text-xs text-[var(--text)] focus:border-[var(--accent)] focus:outline-none"
                         />
                       </div>
                     )}
@@ -497,9 +476,9 @@ export function HeroShortener({
                   {error && (
                     <div
                       role="alert"
-                      className="flex items-center gap-2 rounded-lg border border-[var(--danger-border)] bg-[var(--danger-soft)] px-3 py-2 text-xs font-medium text-[var(--danger)]"
+                      className="flex items-center gap-2 rounded-md border border-[var(--danger-border)] bg-[var(--danger-soft)] px-3 py-2 text-xs font-medium text-[var(--danger)]"
                     >
-                      <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      <AlertIcon className="h-4 w-4 shrink-0" />
                       <span>{error}</span>
                     </div>
                   )}
@@ -507,11 +486,11 @@ export function HeroShortener({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[var(--cta-emerald)] text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[var(--cta-emerald-hover)] disabled:cursor-not-allowed disabled:opacity-60"
+                    className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md bg-[var(--cta-emerald)] text-sm font-semibold text-[#f5f7fa] transition-colors hover:bg-[var(--cta-emerald-hover)] disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {submitting ? (
                       <>
-                        <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                        <SpinnerIcon className="h-4 w-4 animate-spin" />
                         <span>Shortening…</span>
                       </>
                     ) : (
@@ -519,8 +498,8 @@ export function HeroShortener({
                     )}
                   </button>
 
-                  <p className="text-[11px] leading-relaxed text-[var(--text-3)] italic">
-                    By clicking Shorten Link, you agree with our{' '}
+                  <p className="text-[11px] leading-relaxed text-[var(--text-3)]">
+                    By clicking Shorten Link, you agree to our{' '}
                     <button
                       type="button"
                       onClick={() => onOpenLegal('terms')}
@@ -541,7 +520,6 @@ export function HeroShortener({
                 </form>
               )}
 
-              {/* Tab 2: Generate QR Code */}
               {activeTab === 'qr' && (
                 <div className="space-y-4 p-5 sm:p-6">
                   <form onSubmit={handleQrGenerateSubmit} noValidate className="space-y-3">
@@ -550,9 +528,9 @@ export function HeroShortener({
                         htmlFor="qr-url-input"
                         className="mb-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text)]"
                       >
-                        <Send className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+                        <LinkChainIcon className="h-3.5 w-3.5 text-[var(--accent)]" />
                         <span>
-                          Destination URL <span className="text-rose-500">*</span>
+                          Destination URL <span className="text-[var(--danger)]">*</span>
                         </span>
                       </label>
                       <input
@@ -563,8 +541,8 @@ export function HeroShortener({
                           setQrUrlInput(e.target.value);
                           if (qrError) setQrError(null);
                         }}
-                        placeholder="Paste destination URL to shorten & generate QR"
-                        className="h-10 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 font-mono text-xs text-[var(--text)] placeholder:font-sans placeholder:text-[var(--text-3)] focus:border-[var(--accent)] focus:outline-none"
+                        placeholder="Paste destination URL to shorten and generate QR"
+                        className="h-10 w-full rounded-md border border-[var(--border-strong)] bg-[var(--surface)] px-3 font-mono text-xs text-[var(--text)] placeholder:font-sans placeholder:text-[var(--text-3)] focus:border-[var(--accent)] focus:outline-none"
                       />
                     </div>
 
@@ -576,17 +554,17 @@ export function HeroShortener({
                         onChange={(e) => setQrAliasInput(e.target.value)}
                         placeholder="Optional alias"
                         aria-label="Optional alias for QR link"
-                        className="h-10 w-36 rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 font-mono text-xs text-[var(--text)] placeholder:font-sans placeholder:text-[var(--text-3)] focus:border-[var(--accent)] focus:outline-none"
+                        className="h-10 w-36 rounded-md border border-[var(--border-strong)] bg-[var(--surface)] px-3 font-mono text-xs text-[var(--text)] placeholder:font-sans placeholder:text-[var(--text-3)] focus:border-[var(--accent)] focus:outline-none"
                       />
                       <button
                         type="submit"
                         disabled={qrLoading}
-                        className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-[var(--cta-emerald)] px-4 text-xs font-semibold text-white hover:bg-[var(--cta-emerald-hover)] disabled:opacity-60"
+                        className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-md bg-[var(--cta-emerald)] px-4 text-xs font-semibold text-[#f5f7fa] hover:bg-[var(--cta-emerald-hover)] disabled:opacity-60"
                       >
                         {qrLoading ? (
-                          <Loader2 className="h-4 w-4 animate-spin" />
+                          <SpinnerIcon className="h-4 w-4 animate-spin" />
                         ) : (
-                          <QrCode className="h-4 w-4" />
+                          <QrMatrixIcon className="h-4 w-4" />
                         )}
                         <span>Generate QR Code</span>
                       </button>
@@ -599,10 +577,9 @@ export function HeroShortener({
                     )}
                   </form>
 
-                  {/* Preview existing or newly generated link QR */}
                   {activeQrTarget && (
-                    <div className="flex flex-col items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-3.5 sm:flex-row">
-                      <div className="shrink-0 rounded-xl border border-[var(--border)] bg-white p-2">
+                    <div className="flex flex-col items-center gap-3 rounded-md border border-[var(--border)] bg-[var(--surface-subtle)] p-3.5 sm:flex-row">
+                      <div className="shrink-0 rounded-md border border-[var(--border)] bg-[var(--qr-paper)] p-2">
                         <img
                           src={activeQrSrc}
                           alt={`QR preview for ${activeQrTarget.shortUrl}`}
@@ -628,7 +605,7 @@ export function HeroShortener({
                                   setQrImgFallback(isDemoMode);
                                 }
                               }}
-                              className="h-7 max-w-[120px] rounded border border-[var(--border)] bg-[var(--surface)] px-1.5 font-mono text-[11px] text-[var(--text)]"
+                              className="h-7 max-w-[120px] rounded-md border border-[var(--border)] bg-[var(--surface)] px-1.5 font-mono text-[11px] text-[var(--text)]"
                             >
                               {urls.map((u) => (
                                 <option key={u.shortCode} value={u.shortCode}>
@@ -647,7 +624,7 @@ export function HeroShortener({
                                 setQrSize(s);
                                 if (!isDemoMode) setQrImgFallback(false);
                               }}
-                              className={`rounded border px-1.5 py-0.5 font-mono text-[10px] ${
+                              className={`rounded-md border px-1.5 py-0.5 font-mono text-[10px] ${
                                 qrSize === s
                                   ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
                                   : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-3)]'
@@ -661,20 +638,22 @@ export function HeroShortener({
                           <a
                             href={activeQrSrc}
                             download={`${activeQrTarget.shortCode}-${qrSize}px-qr.png`}
-                            className="inline-flex h-7 items-center gap-1 rounded-md bg-[var(--accent)] px-2.5 text-[11px] font-semibold text-white"
+                            className="inline-flex h-7 items-center gap-1 rounded-md bg-[var(--accent)] px-2.5 text-[11px] font-semibold text-[#f5f7fa]"
                           >
-                            <Download className="h-3 w-3" />
+                            <DownloadIcon className="h-3 w-3" />
                             PNG
                           </a>
                           <button
                             type="button"
-                            onClick={() => onCopy(activeQrTarget.shortUrl, `hero-qr-${activeQrTarget.shortCode}`)}
+                            onClick={() =>
+                              onCopy(activeQrTarget.shortUrl, `hero-qr-${activeQrTarget.shortCode}`)
+                            }
                             className="inline-flex h-7 items-center gap-1 rounded-md border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 text-[11px] font-semibold text-[var(--text)]"
                           >
                             {copiedKey === `hero-qr-${activeQrTarget.shortCode}` ? (
-                              <Check className="h-3 w-3 text-[var(--success)]" />
+                              <CheckIcon className="h-3 w-3 text-[var(--success)]" />
                             ) : (
-                              <Copy className="h-3 w-3" />
+                              <CopyIcon className="h-3 w-3" />
                             )}
                             Copy
                           </button>
@@ -685,7 +664,6 @@ export function HeroShortener({
                 </div>
               )}
 
-              {/* Inline Created Spotlight */}
               {lastCreated && activeTab === 'shorten' && (
                 <div
                   role="status"
@@ -702,7 +680,7 @@ export function HeroShortener({
                       className="inline-flex max-w-full items-center gap-1 truncate font-mono text-xs font-semibold text-[var(--text)] hover:underline"
                     >
                       <span className="truncate">{lastCreated.shortUrl}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <ExternalIcon className="h-3.5 w-3.5 shrink-0" />
                     </a>
                   </div>
                   <div className="flex items-center gap-1.5">
@@ -713,12 +691,12 @@ export function HeroShortener({
                     >
                       {copiedKey === `result-${lastCreated.shortCode}` ? (
                         <>
-                          <Check className="h-3 w-3 text-[var(--success)]" />
+                          <CheckIcon className="h-3 w-3 text-[var(--success)]" />
                           <span>Copied</span>
                         </>
                       ) : (
                         <>
-                          <Copy className="h-3 w-3" />
+                          <CopyIcon className="h-3 w-3" />
                           <span>Copy</span>
                         </>
                       )}
@@ -728,7 +706,7 @@ export function HeroShortener({
                       onClick={() => onOpenQr(lastCreated)}
                       className="inline-flex h-7 items-center gap-1 rounded-md border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 text-[11px] font-semibold text-[var(--text)]"
                     >
-                      <QrCode className="h-3 w-3" />
+                      <QrMatrixIcon className="h-3 w-3" />
                       <span>QR</span>
                     </button>
                     <button
@@ -736,7 +714,7 @@ export function HeroShortener({
                       onClick={() => onInspect(lastCreated.shortCode)}
                       className="inline-flex h-7 items-center gap-1 rounded-md border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 text-[11px] font-semibold text-[var(--text)]"
                     >
-                      <Info className="h-3 w-3" />
+                      <InfoIcon className="h-3 w-3" />
                       <span>Details</span>
                     </button>
                     <button
@@ -745,7 +723,7 @@ export function HeroShortener({
                       aria-label="Dismiss created link"
                       className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[var(--text-2)] hover:bg-[var(--surface)]"
                     >
-                      <X className="h-3.5 w-3.5" />
+                      <CloseIcon className="h-3.5 w-3.5" />
                     </button>
                   </div>
                 </div>
@@ -754,16 +732,20 @@ export function HeroShortener({
           </div>
         </div>
 
-        {/* Sub-Hero "Your Recent Links:" Bar inspired by TinyURL */}
+        {/* Sub-Hero Recent Links Bar */}
         <div className="mt-8 space-y-2">
-          <p className="text-sm font-bold text-white">Your Recent Links:</p>
-          <div className="flex min-h-11 flex-wrap items-center justify-between gap-2 rounded-xl border border-white/15 bg-[var(--surface)] px-4 py-2 text-xs text-[var(--text)] shadow-lg">
+          <p className="text-sm font-bold text-[#f8fafc]">Your Recent Links:</p>
+          <div className="flex min-h-11 flex-wrap items-center justify-between gap-2 rounded-lg border border-[#1a435f] bg-[var(--surface)] px-4 py-2 text-xs text-[var(--text)] shadow-[var(--card-shadow)]">
             {!hasLoadedOnce && !isDemoMode ? (
-              <span className="text-[var(--text-3)]">Loading recent links…</span>
+              <div className="flex items-center gap-2" role="status" aria-label="Loading recent links">
+                <span className="h-6 w-28 animate-pulse rounded-md bg-[var(--surface-subtle)]" />
+                <span className="h-6 w-32 animate-pulse rounded-md bg-[var(--surface-subtle)]" />
+                <span className="h-6 w-24 animate-pulse rounded-md bg-[var(--surface-subtle)]" />
+              </div>
             ) : recentLinks.length === 0 ? (
               <div className="flex w-full flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-2 text-[var(--text-2)]">
-                  <Info className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+                  <InfoIcon className="h-4 w-4 text-[var(--accent)]" />
                   <span>No links yet in your history. Create one above or try sample links.</span>
                 </span>
                 <button
@@ -771,7 +753,7 @@ export function HeroShortener({
                   onClick={onEnterDemo}
                   className="font-semibold text-[var(--accent)] hover:underline"
                 >
-                  Load demo links →
+                  Load demo links
                 </button>
               </div>
             ) : (
@@ -779,7 +761,7 @@ export function HeroShortener({
                 {recentLinks.map((item) => (
                   <div
                     key={item.shortCode}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-1"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-1"
                   >
                     <button
                       type="button"
@@ -798,9 +780,9 @@ export function HeroShortener({
                       className="ml-0.5 rounded p-0.5 text-[var(--text-3)] hover:text-[var(--text)]"
                     >
                       {copiedKey === `recent-${item.shortCode}` ? (
-                        <Check className="h-3 w-3 text-[var(--success)]" />
+                        <CheckIcon className="h-3 w-3 text-[var(--success)]" />
                       ) : (
-                        <Copy className="h-3 w-3" />
+                        <CopyIcon className="h-3 w-3" />
                       )}
                     </button>
                   </div>

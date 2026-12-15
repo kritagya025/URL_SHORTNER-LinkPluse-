@@ -1,10 +1,10 @@
-import { ChevronDown } from 'lucide-react';
 import { useState } from 'react';
+import { ChevronDownIcon } from './Icons';
 
 const FAQ_ITEMS = [
   {
     q: 'How does LinkPulse generate short codes?',
-    a: 'Random links use a 6-character Base62 alphabet (a–z, A–Z, 0–9) generated with Java SecureRandom (~56.8 billion combinations) with automatic collision retries. You can also specify a custom alphanumeric alias of 3–10 characters.',
+    a: 'Random links use a 6-character Base62 alphabet (a-z, A-Z, 0-9) generated with Java SecureRandom (~56.8 billion combinations) with automatic collision retries. You can also specify a custom alphanumeric alias of 3-10 characters.',
   },
   {
     q: 'How are click counts kept accurate under concurrent traffic?',
@@ -31,7 +31,7 @@ export function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--card-shadow)] sm:p-8"
+      className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--card-shadow)] sm:p-8"
     >
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         <div className="lg:col-span-4">
@@ -40,7 +40,7 @@ export function FaqSection() {
           </p>
           <h2
             id="faq-heading"
-            className="font-display mt-2 text-2xl leading-tight font-bold tracking-tight text-[var(--text)] sm:text-3xl"
+            className="mt-2 text-2xl leading-tight font-bold tracking-tight text-[var(--text)] sm:text-3xl"
           >
             Frequently
             <br />
@@ -65,11 +65,10 @@ export function FaqSection() {
                   className="flex w-full items-center justify-between gap-4 py-1 text-left text-sm font-semibold text-[var(--text)] hover:text-[var(--accent)]"
                 >
                   <span>{item.q}</span>
-                  <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-[var(--text-3)] transition-transform duration-200 ${
+                  <ChevronDownIcon
+                    className={`h-4 w-4 shrink-0 text-[var(--text-3)] transition-transform duration-150 ${
                       isOpen ? 'rotate-180 text-[var(--accent)]' : ''
                     }`}
-                    aria-hidden="true"
                   />
                 </button>
                 {isOpen && (

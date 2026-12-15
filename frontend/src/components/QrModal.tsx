@@ -1,6 +1,6 @@
-import { Check, Copy, Download, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { FALLBACK_QR_SVG_DATA_URI, getQrCodeEndpoint } from '../lib/api';
+import { CheckIcon, CloseIcon, CopyIcon, DownloadIcon } from './Icons';
 
 interface QrModalProps {
   target: { shortCode: string; shortUrl: string } | null;
@@ -33,12 +33,8 @@ export function QrModal({ target, isDemoMode, copiedKey, onCopy, onClose }: QrMo
       aria-modal="true"
       aria-labelledby="qr-modal-title"
     >
-      <div
-        className="fixed inset-0 bg-black/55 backdrop-blur-xs"
-        onClick={onClose}
-        aria-hidden="true"
-      />
-      <div className="animate-slide-up relative z-10 w-full max-w-sm rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-2xl">
+      <div className="fixed inset-0 bg-black/45" onClick={onClose} aria-hidden="true" />
+      <div className="animate-slide-up relative z-10 w-full max-w-sm rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] p-5 shadow-[var(--overlay-shadow)]">
         <div className="flex items-center justify-between">
           <div>
             <h2 id="qr-modal-title" className="text-base font-bold text-[var(--text)]">
@@ -50,14 +46,14 @@ export function QrModal({ target, isDemoMode, copiedKey, onCopy, onClose }: QrMo
             type="button"
             onClick={onClose}
             aria-label="Close QR code modal"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--text-2)] hover:bg-[var(--surface-subtle)]"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border)] text-[var(--text-2)] hover:bg-[var(--surface-subtle)]"
           >
-            <X className="h-4 w-4" />
+            <CloseIcon className="h-4 w-4" />
           </button>
         </div>
 
         <div className="mt-4 flex flex-col items-center gap-3">
-          <div className="rounded-2xl border border-[var(--border)] bg-white p-4 shadow-inner">
+          <div className="rounded-md border border-[var(--border)] bg-[var(--qr-paper)] p-4">
             <img
               src={imgSrc}
               alt={`QR code for ${target.shortUrl}`}
@@ -70,7 +66,7 @@ export function QrModal({ target, isDemoMode, copiedKey, onCopy, onClose }: QrMo
 
           {fallback && (
             <p className="text-center text-[11px] text-[var(--warning)]">
-              Showing offline preview — rebuild/connect backend for live ZXing PNG export.
+              Showing offline preview: connect backend for live ZXing PNG export.
             </p>
           )}
 
@@ -83,7 +79,7 @@ export function QrModal({ target, isDemoMode, copiedKey, onCopy, onClose }: QrMo
                   setSize(s);
                   if (!isDemoMode) setFallback(false);
                 }}
-                className={`rounded-lg border px-2.5 py-1 font-mono text-[11px] font-medium transition-colors ${
+                className={`rounded-md border px-2.5 py-1 font-mono text-[11px] font-medium transition-colors ${
                   size === s
                     ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
                     : 'border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--text-2)] hover:text-[var(--text)]'
@@ -103,24 +99,24 @@ export function QrModal({ target, isDemoMode, copiedKey, onCopy, onClose }: QrMo
           <a
             href={imgSrc}
             download={`${target.shortCode}-${size}px-qr.png`}
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-3 text-xs font-semibold text-white transition-colors hover:bg-[var(--accent-hover)]"
+            className="inline-flex h-9 items-center justify-center gap-2 rounded-md bg-[var(--accent)] px-3 text-xs font-semibold text-[#f5f7fa] transition-colors hover:bg-[var(--accent-hover)]"
           >
-            <Download className="h-3.5 w-3.5" aria-hidden="true" />
+            <DownloadIcon className="h-3.5 w-3.5" />
             <span>Download PNG</span>
           </a>
           <button
             type="button"
             onClick={() => onCopy(target.shortUrl, 'qr-modal-copy')}
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-3 text-xs font-semibold text-[var(--text)] hover:bg-[var(--surface-hover)]"
+            className="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-3 text-xs font-semibold text-[var(--text)] hover:bg-[var(--surface-hover)]"
           >
             {copiedKey === 'qr-modal-copy' ? (
               <>
-                <Check className="h-3.5 w-3.5 text-[var(--success)]" />
-                <span>Copied!</span>
+                <CheckIcon className="h-3.5 w-3.5 text-[var(--success)]" />
+                <span>Copied</span>
               </>
             ) : (
               <>
-                <Copy className="h-3.5 w-3.5" />
+                <CopyIcon className="h-3.5 w-3.5" />
                 <span>Copy Link</span>
               </>
             )}

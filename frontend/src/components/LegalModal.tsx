@@ -1,4 +1,4 @@
-import { X } from 'lucide-react';
+import { CloseIcon } from './Icons';
 
 interface LegalModalProps {
   kind: 'terms' | 'privacy' | null;
@@ -15,12 +15,8 @@ export function LegalModal({ kind, onClose }: LegalModalProps) {
       aria-modal="true"
       aria-labelledby="legal-modal-title"
     >
-      <div
-        className="fixed inset-0 bg-black/55 backdrop-blur-xs"
-        onClick={onClose}
-        aria-hidden="true"
-      />
-      <div className="animate-slide-up relative z-10 flex max-h-[85vh] w-full max-w-lg flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl">
+      <div className="fixed inset-0 bg-black/45" onClick={onClose} aria-hidden="true" />
+      <div className="animate-slide-up relative z-10 flex max-h-[85vh] w-full max-w-lg flex-col rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] shadow-[var(--overlay-shadow)]">
         <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-4">
           <h2 id="legal-modal-title" className="text-base font-bold text-[var(--text)]">
             {kind === 'terms' ? 'Terms of Service' : 'Privacy Policy'}
@@ -29,9 +25,9 @@ export function LegalModal({ kind, onClose }: LegalModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--text-2)] hover:bg-[var(--surface-subtle)]"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border)] text-[var(--text-2)] hover:bg-[var(--surface-subtle)]"
           >
-            <X className="h-4 w-4" />
+            <CloseIcon className="h-4 w-4" />
           </button>
         </div>
 
@@ -91,7 +87,7 @@ export function LegalModal({ kind, onClose }: LegalModalProps) {
           <button
             type="button"
             onClick={onClose}
-            className="h-9 rounded-lg border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-4 text-xs font-semibold text-[var(--text)] hover:bg-[var(--surface-hover)]"
+            className="h-9 rounded-md border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-4 text-xs font-semibold text-[var(--text)] hover:bg-[var(--surface-hover)]"
           >
             Close
           </button>

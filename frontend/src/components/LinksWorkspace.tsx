@@ -1,19 +1,3 @@
-import {
-  AlertTriangle,
-  ArrowDown,
-  ArrowUp,
-  Check,
-  Copy,
-  Download,
-  ExternalLink,
-  Info,
-  QrCode,
-  RefreshCw,
-  Search,
-  Sparkles,
-  Trash2,
-  X,
-} from 'lucide-react';
 import type { RefObject } from 'react';
 import {
   formatDate,
@@ -33,6 +17,21 @@ import type {
   StatusFilter,
   UrlItem,
 } from '../types/url';
+import {
+  AlertIcon,
+  CheckIcon,
+  CloseIcon,
+  CopyIcon,
+  DownloadIcon,
+  ExternalIcon,
+  InfoIcon,
+  QrMatrixIcon,
+  RefreshIcon,
+  SamplePlayIcon,
+  SearchIcon,
+  SortArrowIcon,
+  TrashIcon,
+} from './Icons';
 
 interface LinksWorkspaceProps {
   allUrls: UrlItem[];
@@ -101,22 +100,21 @@ export function LinksWorkspace({
 
   const sortArrow = (field: SortField) => {
     if (sortKey !== field) return null;
-    return sortDir === 'asc' ? (
-      <ArrowUp className="h-3 w-3 text-[var(--accent)]" aria-hidden="true" />
-    ) : (
-      <ArrowDown className="h-3 w-3 text-[var(--accent)]" aria-hidden="true" />
+    return (
+      <SortArrowIcon
+        className={`h-3 w-3 text-[var(--accent)] ${sortDir === 'desc' ? 'rotate-180' : ''}`}
+      />
     );
   };
 
   return (
     <section aria-labelledby="links-heading" className="space-y-3.5">
-      {/* Toolbar */}
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap items-center gap-2.5">
           <h2 id="links-heading" className="text-base font-bold tracking-tight text-[var(--text)]">
             Managed Links
           </h2>
-          <span className="rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-2.5 py-0.5 font-mono text-xs text-[var(--text-2)] tabular-nums">
+          <span className="rounded-md border border-[var(--border)] bg-[var(--surface-subtle)] px-2 py-0.5 font-mono text-xs text-[var(--text-2)] tabular-nums">
             {filteredUrls.length} / {allUrls.length}
           </span>
           {lastSyncAt && !isDemoMode && (
@@ -127,12 +125,8 @@ export function LinksWorkspace({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {/* Search */}
           <div className="relative min-w-[200px] flex-1 sm:flex-none">
-            <Search
-              className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-3)]"
-              aria-hidden="true"
-            />
+            <SearchIcon className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-3)]" />
             <label htmlFor="table-search" className="sr-only">
               Search links
             </label>
@@ -146,7 +140,7 @@ export function LinksWorkspace({
               aria-keyshortcuts="/"
               autoComplete="off"
               spellCheck={false}
-              className="h-9 w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] pr-8 pl-8 text-xs text-[var(--text)] placeholder:text-[var(--text-3)] focus:border-[var(--accent)] focus:outline-none sm:w-56"
+              className="h-9 w-full rounded-md border border-[var(--border)] bg-[var(--surface)] pr-8 pl-8 text-xs text-[var(--text)] placeholder:text-[var(--text-3)] focus:border-[var(--accent)] focus:outline-none sm:w-56"
             />
             {searchQuery ? (
               <button
@@ -155,7 +149,7 @@ export function LinksWorkspace({
                 aria-label="Clear search"
                 className="absolute top-1/2 right-2 -translate-y-1/2 rounded p-0.5 text-[var(--text-3)] hover:text-[var(--text)]"
               >
-                <X className="h-3.5 w-3.5" />
+                <CloseIcon className="h-3.5 w-3.5" />
               </button>
             ) : (
               <kbd className="pointer-events-none absolute top-1/2 right-2.5 hidden -translate-y-1/2 rounded border border-[var(--border)] bg-[var(--surface-subtle)] px-1.5 font-mono text-[10px] text-[var(--text-3)] sm:inline-block">
@@ -164,11 +158,10 @@ export function LinksWorkspace({
             )}
           </div>
 
-          {/* Status segmented filter */}
           <div
             role="group"
             aria-label="Filter by status"
-            className="inline-flex rounded-lg border border-[var(--border)] bg-[var(--surface)] p-0.5"
+            className="inline-flex rounded-md border border-[var(--border)] bg-[var(--surface)] p-0.5"
           >
             {(
               [
@@ -184,7 +177,7 @@ export function LinksWorkspace({
                   type="button"
                   onClick={() => onStatusFilterChange(tab.id)}
                   aria-pressed={selected}
-                  className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+                  className={`rounded-sm px-2.5 py-1 text-xs font-medium transition-colors ${
                     selected
                       ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
                       : 'text-[var(--text-2)] hover:text-[var(--text)]'
@@ -196,7 +189,6 @@ export function LinksWorkspace({
             })}
           </div>
 
-          {/* Mobile sort */}
           <div className="lg:hidden">
             <label htmlFor="mobile-sort" className="sr-only">
               Sort links
@@ -208,7 +200,7 @@ export function LinksWorkspace({
                 const [k, d] = e.target.value.split(':') as [SortField, SortDir];
                 onMobileSortChange(k, d);
               }}
-              className="h-9 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 text-xs text-[var(--text)] focus:border-[var(--accent)] focus:outline-none"
+              className="h-9 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 text-xs text-[var(--text)] focus:border-[var(--accent)] focus:outline-none"
             >
               <option value="createdAt:desc">Newest first</option>
               <option value="createdAt:asc">Oldest first</option>
@@ -216,8 +208,8 @@ export function LinksWorkspace({
               <option value="clickCount:asc">Fewest clicks</option>
               <option value="expiresAt:asc">Expiring soonest</option>
               <option value="expiresAt:desc">Expiring latest</option>
-              <option value="shortCode:asc">Code A–Z</option>
-              <option value="shortCode:desc">Code Z–A</option>
+              <option value="shortCode:asc">Code A-Z</option>
+              <option value="shortCode:desc">Code Z-A</option>
             </select>
           </div>
 
@@ -225,9 +217,9 @@ export function LinksWorkspace({
             <button
               type="button"
               onClick={onPurgeExpired}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--danger-border)] bg-[var(--danger-soft)] px-3 text-xs font-semibold text-[var(--danger)] transition-opacity hover:opacity-85"
+              className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[var(--danger-border)] bg-[var(--danger-soft)] px-3 text-xs font-semibold text-[var(--danger)] transition-opacity hover:opacity-85"
             >
-              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <TrashIcon className="h-3.5 w-3.5" />
               <span>Purge expired ({expiredCount})</span>
             </button>
           )}
@@ -237,9 +229,9 @@ export function LinksWorkspace({
               type="button"
               onClick={onExportCsv}
               title="Export visible links as CSV"
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-medium text-[var(--text-2)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--text)]"
+              className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-medium text-[var(--text-2)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--text)]"
             >
-              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+              <DownloadIcon className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">CSV</span>
             </button>
           )}
@@ -248,22 +240,21 @@ export function LinksWorkspace({
             type="button"
             onClick={onRefresh}
             disabled={refreshing}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-medium text-[var(--text-2)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--text)] disabled:opacity-50"
+            className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-medium text-[var(--text-2)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--text)] disabled:opacity-50"
           >
-            <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} aria-hidden="true" />
+            <RefreshIcon className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
           </button>
         </div>
       </div>
 
-      {/* Warning banners */}
       {!isDemoMode && apiState === 'degraded' && (
         <div
           role="status"
-          className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--warning-border)] bg-[var(--warning-soft)] px-4 py-2.5 text-xs text-[var(--warning)]"
+          className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-[var(--warning-border)] bg-[var(--warning-soft)] px-4 py-2.5 text-xs text-[var(--warning)]"
         >
           <div className="flex items-center gap-2">
-            <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <AlertIcon className="h-4 w-4 shrink-0" />
             <span>
               Backend reported degraded status on <code className="font-mono">/api/health</code> (HTTP{' '}
               {health?.httpStatus ?? 500}
@@ -279,12 +270,12 @@ export function LinksWorkspace({
       {!isDemoMode && apiState === 'offline' && hasLoadedOnce && (
         <div
           role="status"
-          className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--danger-border)] bg-[var(--danger-soft)] px-4 py-2.5 text-xs text-[var(--danger)]"
+          className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-[var(--danger-border)] bg-[var(--danger-soft)] px-4 py-2.5 text-xs text-[var(--danger)]"
         >
           <div className="flex items-center gap-2">
-            <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <AlertIcon className="h-4 w-4 shrink-0" />
             <span>
-              Can&apos;t reach the server. Showing last known data — retrying every 3 seconds.
+              Can&apos;t reach the server. Showing last known data; retrying every 3 seconds.
             </span>
           </div>
           <button type="button" onClick={onRefresh} className="font-semibold underline">
@@ -293,9 +284,7 @@ export function LinksWorkspace({
         </div>
       )}
 
-      {/* Main Card */}
-      <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-[var(--card-shadow)]">
-        {/* Initial loading skeleton */}
+      <div className="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)] shadow-[var(--card-shadow)]">
         {!hasLoadedOnce && apiState === 'connecting' && (
           <div role="status" className="divide-y divide-[var(--border)] p-4">
             <span className="sr-only">Loading links…</span>
@@ -304,17 +293,16 @@ export function LinksWorkspace({
                 <div className="h-4 w-28 animate-pulse rounded bg-[var(--surface-subtle)]" />
                 <div className="h-4 flex-1 animate-pulse rounded bg-[var(--surface-subtle)]" />
                 <div className="h-4 w-16 animate-pulse rounded bg-[var(--surface-subtle)]" />
-                <div className="h-6 w-20 animate-pulse rounded-full bg-[var(--surface-subtle)]" />
+                <div className="h-6 w-20 animate-pulse rounded bg-[var(--surface-subtle)]" />
               </div>
             ))}
           </div>
         )}
 
-        {/* Initial offline failure */}
         {!hasLoadedOnce && apiState === 'offline' && (
           <div className="flex flex-col items-center px-6 py-12 text-center">
-            <span className="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-[var(--danger-soft)] text-[var(--danger)]">
-              <AlertTriangle className="h-5 w-5" aria-hidden="true" />
+            <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-md border border-[var(--danger-border)] bg-[var(--danger-soft)] text-[var(--danger)]">
+              <AlertIcon className="h-5 w-5" />
             </span>
             <h3 className="text-sm font-semibold text-[var(--text)]">Backend unreachable</h3>
             <p className="mt-1 max-w-md text-xs text-[var(--text-3)]">
@@ -324,24 +312,23 @@ export function LinksWorkspace({
               <button
                 type="button"
                 onClick={onRefresh}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-3.5 text-xs font-semibold text-[var(--text)] hover:bg-[var(--surface-hover)]"
+                className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-3.5 text-xs font-semibold text-[var(--text)] hover:bg-[var(--surface-hover)]"
               >
-                <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                <RefreshIcon className="h-3.5 w-3.5" />
                 Retry now
               </button>
               <button
                 type="button"
                 onClick={onLoadDemo}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 text-xs font-semibold text-white hover:bg-[var(--accent-hover)]"
+                className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[var(--accent)] px-3.5 text-xs font-semibold text-[#f5f7fa] hover:bg-[var(--accent-hover)]"
               >
-                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                <SamplePlayIcon className="h-3.5 w-3.5" />
                 Try Demo Links
               </button>
             </div>
           </div>
         )}
 
-        {/* Empty / No search matches */}
         {hasLoadedOnce && filteredUrls.length === 0 && (
           <div className="flex flex-col items-center px-6 py-12 text-center">
             <h3 className="text-sm font-semibold text-[var(--text)]">
@@ -368,7 +355,7 @@ export function LinksWorkspace({
                     onSearchChange('');
                     onStatusFilterChange('all');
                   }}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-3.5 text-xs font-semibold text-[var(--text)]"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--surface-subtle)] px-3.5 text-xs font-semibold text-[var(--text)]"
                 >
                   Clear filters
                 </button>
@@ -377,9 +364,9 @@ export function LinksWorkspace({
                 <button
                   type="button"
                   onClick={onLoadDemo}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 text-xs font-semibold text-white"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[var(--accent)] px-3.5 text-xs font-semibold text-[#f5f7fa]"
                 >
-                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                  <SamplePlayIcon className="h-3.5 w-3.5" />
                   Load Demo Links
                 </button>
               )}
@@ -387,13 +374,12 @@ export function LinksWorkspace({
           </div>
         )}
 
-        {/* Desktop Table */}
         {hasLoadedOnce && filteredUrls.length > 0 && (
           <>
             <div className="hidden overflow-x-auto lg:block">
               <table className="w-full border-collapse text-left">
                 <thead>
-                  <tr className="border-b border-[var(--border)] bg-[var(--surface-subtle)]/60 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-3)]">
+                  <tr className="border-b border-[var(--border)] bg-[var(--surface-subtle)] text-[11px] font-semibold uppercase tracking-wider text-[var(--text-3)]">
                     <th className="px-4 py-3">
                       <button
                         type="button"
@@ -460,9 +446,9 @@ export function LinksWorkspace({
                         key={item.shortCode}
                         className={`transition-colors hover:bg-[var(--surface-hover)] ${
                           isSelected
-                            ? 'bg-[var(--accent-soft)]/50'
+                            ? 'bg-[var(--accent-soft)]'
                             : isNew
-                              ? 'bg-[var(--success-soft)]/40'
+                              ? 'bg-[var(--success-soft)]'
                               : ''
                         } ${expired ? 'opacity-75' : ''}`}
                       >
@@ -475,7 +461,7 @@ export function LinksWorkspace({
                           >
                             <span className="text-[var(--text-3)]">{prefix}</span>
                             <span className="font-semibold text-[var(--accent)]">{item.shortCode}</span>
-                            <ExternalLink className="h-3 w-3 text-[var(--text-3)]" aria-hidden="true" />
+                            <ExternalIcon className="h-3 w-3 text-[var(--text-3)]" />
                           </a>
                         </td>
                         <td className="max-w-xs px-4 py-3 align-middle">
@@ -553,12 +539,12 @@ export function LinksWorkspace({
                               onClick={() => onCopy(item.shortUrl, `row-${item.shortCode}`)}
                               aria-label={`Copy short link ${item.shortCode}`}
                               title="Copy short link"
-                              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--text-2)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--text)]"
+                              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[var(--text-2)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--text)]"
                             >
                               {copiedKey === `row-${item.shortCode}` ? (
-                                <Check className="h-4 w-4 text-[var(--success)]" />
+                                <CheckIcon className="h-4 w-4 text-[var(--success)]" />
                               ) : (
-                                <Copy className="h-4 w-4" />
+                                <CopyIcon className="h-4 w-4" />
                               )}
                             </button>
                             <button
@@ -566,27 +552,27 @@ export function LinksWorkspace({
                               onClick={() => onOpenQr(item)}
                               aria-label={`Show QR code for ${item.shortCode}`}
                               title="QR code"
-                              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--text-2)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--text)]"
+                              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[var(--text-2)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--text)]"
                             >
-                              <QrCode className="h-4 w-4" />
+                              <QrMatrixIcon className="h-4 w-4" />
                             </button>
                             <button
                               type="button"
                               onClick={() => onInspect(item.shortCode)}
                               aria-label={`View details for ${item.shortCode}`}
                               title="Inspect details"
-                              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--text-2)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--accent)]"
+                              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[var(--text-2)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--accent)]"
                             >
-                              <Info className="h-4 w-4" />
+                              <InfoIcon className="h-4 w-4" />
                             </button>
                             <button
                               type="button"
                               onClick={() => onDelete(item.shortCode)}
                               aria-label={`Delete ${item.shortCode}`}
                               title="Delete link"
-                              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--text-2)] transition-colors hover:bg-[var(--danger-soft)] hover:text-[var(--danger)]"
+                              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[var(--text-2)] transition-colors hover:bg-[var(--danger-soft)] hover:text-[var(--danger)]"
                             >
-                              <Trash2 className="h-4 w-4" />
+                              <TrashIcon className="h-4 w-4" />
                             </button>
                           </div>
                         </td>
@@ -597,11 +583,11 @@ export function LinksWorkspace({
               </table>
             </div>
 
-            {/* Mobile Stacked Cards */}
             <div className="divide-y divide-[var(--border)] lg:hidden">
               {filteredUrls.map((item) => {
                 const expired = isExpired(item);
                 const { host, path } = splitUrl(item.originalUrl);
+                const clicks = item.clickCount || 0;
                 return (
                   <div key={item.shortCode} className="space-y-2.5 p-4">
                     <div className="flex items-start justify-between gap-2">
@@ -612,7 +598,7 @@ export function LinksWorkspace({
                         className="inline-flex items-center gap-1 font-mono text-sm font-semibold text-[var(--accent)] hover:underline"
                       >
                         /{item.shortCode}
-                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                        <ExternalIcon className="h-3.5 w-3.5" />
                       </a>
                       <span
                         className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold ${
@@ -632,7 +618,9 @@ export function LinksWorkspace({
 
                     <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-[var(--text-3)]">
                       <div className="flex items-center gap-3 font-mono tabular-nums">
-                        <strong className="text-[var(--text)]">{formatNumber(item.clickCount)} clicks</strong>
+                        <strong className="text-[var(--text)]">
+                          {formatNumber(clicks)} {clicks === 1 ? 'click' : 'clicks'}
+                        </strong>
                         <span>Created {formatRelative(item.createdAt)}</span>
                       </div>
                       <div className="flex items-center gap-1">
@@ -640,37 +628,37 @@ export function LinksWorkspace({
                           type="button"
                           onClick={() => onCopy(item.shortUrl, `m-${item.shortCode}`)}
                           aria-label={`Copy ${item.shortCode}`}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--text-2)]"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border)] text-[var(--text-2)]"
                         >
                           {copiedKey === `m-${item.shortCode}` ? (
-                            <Check className="h-3.5 w-3.5 text-[var(--success)]" />
+                            <CheckIcon className="h-3.5 w-3.5 text-[var(--success)]" />
                           ) : (
-                            <Copy className="h-3.5 w-3.5" />
+                            <CopyIcon className="h-3.5 w-3.5" />
                           )}
                         </button>
                         <button
                           type="button"
                           onClick={() => onOpenQr(item)}
                           aria-label={`QR for ${item.shortCode}`}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--text-2)]"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border)] text-[var(--text-2)]"
                         >
-                          <QrCode className="h-3.5 w-3.5" />
+                          <QrMatrixIcon className="h-3.5 w-3.5" />
                         </button>
                         <button
                           type="button"
                           onClick={() => onInspect(item.shortCode)}
                           aria-label={`Details for ${item.shortCode}`}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--text-2)]"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border)] text-[var(--text-2)]"
                         >
-                          <Info className="h-3.5 w-3.5" />
+                          <InfoIcon className="h-3.5 w-3.5" />
                         </button>
                         <button
                           type="button"
                           onClick={() => onDelete(item.shortCode)}
                           aria-label={`Delete ${item.shortCode}`}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--danger)]"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border)] text-[var(--danger)]"
                         >
-                          <Trash2 className="h-3.5 w-3.5" />
+                          <TrashIcon className="h-3.5 w-3.5" />
                         </button>
                       </div>
                     </div>

@@ -1,10 +1,10 @@
-import { Activity, ArrowUp } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AnalyticsBento } from './components/AnalyticsBento';
+import { AnalyticsOverview } from './components/AnalyticsOverview';
 import { ConfirmModal } from './components/ConfirmModal';
 import { FaqSection } from './components/FaqSection';
 import { Header } from './components/Header';
 import { HeroShortener } from './components/HeroShortener';
+import { BrandPulseIcon, SortArrowIcon } from './components/Icons';
 import { LegalModal } from './components/LegalModal';
 import { LinkInspectorDrawer } from './components/LinkInspectorDrawer';
 import { LinksWorkspace } from './components/LinksWorkspace';
@@ -68,14 +68,12 @@ export function App() {
   const [sortKey, setSortKey] = useState<SortField>('createdAt');
   const [sortDir, setSortDir] = useState<SortDir>('desc');
 
-  // Inspector drawer state
   const [inspectorCode, setInspectorCode] = useState<string | null>(null);
   const [inspectorStats, setInspectorStats] = useState<UrlStats | null>(null);
   const [inspectorLoading, setInspectorLoading] = useState(false);
   const [inspectorError, setInspectorError] = useState<string | null>(null);
   const [inspectorStale, setInspectorStale] = useState(false);
 
-  // Modals state
   const [qrTarget, setQrTarget] = useState<{ shortCode: string; shortUrl: string } | null>(null);
   const [confirmState, setConfirmState] = useState<
     | { kind: 'delete'; shortCode: string }
@@ -280,7 +278,7 @@ export function App() {
     setSummary(computeSummaryFromUrls(demo));
     setLastCreated(null);
     setInspectorCode(null);
-    showToast('Demo mode active — exploring sample links', 'info');
+    showToast('Demo mode active: exploring sample links', 'info');
   }, [showToast]);
 
   const toggleDemoMode = useCallback(() => {
@@ -437,14 +435,17 @@ export function App() {
     a.download = `linkpulse-links-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
-    showToast(`Exported ${filteredUrls.length} link${filteredUrls.length === 1 ? '' : 's'} to CSV`, 'success');
+    showToast(
+      `Exported ${filteredUrls.length} link${filteredUrls.length === 1 ? '' : 's'} to CSV`,
+      'success',
+    );
   }, [filteredUrls, showToast]);
 
   return (
     <div id="top" className="flex min-h-screen flex-col">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[var(--surface)] focus:px-3 focus:py-2 focus:text-xs focus:font-semibold focus:text-[var(--accent)] focus:shadow-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-[var(--surface)] focus:px-3 focus:py-2 focus:text-xs focus:font-semibold focus:text-[var(--accent)] focus:shadow-[var(--card-shadow)]"
       >
         Skip to main content
       </a>
@@ -479,10 +480,11 @@ export function App() {
         />
 
         <div className="mx-auto max-w-7xl space-y-10 px-4 py-8 sm:px-6 sm:py-10">
-          {(hasLoadedOnce || isDemoMode) && (
-            <AnalyticsBento
+          {(hasLoadedOnce || isDemoMode || apiState === 'connecting') && (
+            <AnalyticsOverview
               summary={effectiveSummary}
               urls={urls}
+              loading={!hasLoadedOnce && !isDemoMode && apiState === 'connecting'}
               onInspect={handleInspect}
               onRequestPurge={() => {
                 const expiredCount = urls.filter(isExpired).length;
@@ -544,36 +546,36 @@ export function App() {
       </main>
 
       <footer
-        className="border-t border-white/10 py-8 text-xs text-slate-200"
-        style={{ background: 'linear-gradient(90deg, var(--hero-from) 0%, var(--nav-to) 100%)' }}
+        className="border-t border-[#143c57] py-7 text-xs text-[#cbd5e1]"
+        style={{ backgroundColor: 'var(--nav-bg)' }}
       >
-        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-5 px-4 sm:flex-row sm:items-center sm:px-6">
+        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6">
           <div className="space-y-1">
-            <div className="flex items-center gap-2 font-display text-sm font-bold tracking-tight text-white uppercase">
-              <Activity className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+            <div className="flex items-center gap-2 text-sm font-bold tracking-tight text-[#f8fafc] uppercase">
+              <BrandPulseIcon className="h-4 w-4 text-[#45b37c]" />
               <span>LinkPulse</span>
             </div>
-            <p className="text-[11px] text-cyan-100/75">
+            <p className="text-[11px] text-[#9fb6c9]">
               React 19 + TypeScript + Tailwind CSS v4 · Powered by Spring Boot 3 &amp; PostgreSQL 16
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-5 text-xs font-medium text-white/85">
-            <button type="button" onClick={() => setLegalKind('terms')} className="hover:text-white">
+          <div className="flex flex-wrap items-center gap-5 text-xs font-medium text-[#dce6ef]">
+            <button type="button" onClick={() => setLegalKind('terms')} className="hover:text-[#f8fafc]">
               Terms of Service
             </button>
-            <button type="button" onClick={() => setLegalKind('privacy')} className="hover:text-white">
+            <button type="button" onClick={() => setLegalKind('privacy')} className="hover:text-[#f8fafc]">
               Privacy Policy
             </button>
             <a
               href="https://github.com/kritagya025/URL_SHORTNER-LinkPluse-"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-white"
+              className="hover:text-[#f8fafc]"
             >
               GitHub Source
             </a>
-            <span className="rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 font-mono text-[11px] text-emerald-200">
+            <span className="rounded-md border border-[#1e4967] bg-[#0b334f] px-2.5 py-0.5 font-mono text-[11px] text-[#b9d6e5]">
               {isDemoMode
                 ? 'Demo dataset'
                 : latencyMs !== null
@@ -589,9 +591,9 @@ export function App() {
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="Scroll to top"
-          className="fixed right-5 bottom-16 z-30 flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text)] shadow-lg hover:bg-[var(--surface-subtle)]"
+          className="fixed right-5 bottom-16 z-30 flex h-9 w-9 items-center justify-center rounded-md border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text)] shadow-[var(--card-shadow)] hover:bg-[var(--surface-subtle)]"
         >
-          <ArrowUp className="h-4 w-4" />
+          <SortArrowIcon className="h-4 w-4" />
         </button>
       )}
 

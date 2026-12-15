@@ -68,9 +68,9 @@ export function formatNumber(value: number | null | undefined): string {
 }
 
 export function formatDate(dateString: string | null | undefined): string {
-  if (!dateString) return '—';
+  if (!dateString) return '-';
   const date = new Date(dateString);
-  if (Number.isNaN(date.getTime())) return '—';
+  if (Number.isNaN(date.getTime())) return '-';
   return date.toLocaleString(undefined, {
     month: 'short',
     day: 'numeric',
@@ -81,9 +81,9 @@ export function formatDate(dateString: string | null | undefined): string {
 }
 
 export function formatDateShort(dateString: string | null | undefined): string {
-  if (!dateString) return '—';
+  if (!dateString) return '-';
   const date = new Date(dateString);
-  if (Number.isNaN(date.getTime())) return '—';
+  if (Number.isNaN(date.getTime())) return '-';
   return date.toLocaleDateString(undefined, {
     month: 'short',
     day: 'numeric',
